@@ -1,0 +1,1409 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Violencia Estética y de Género — Presentación</title>
+  <meta name="description" content="Análisis estructural e interseccional de la violencia estética y de género en el siglo XXI."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+
+  <style>
+    /* ════════════════════════════════
+       TOKENS
+    ════════════════════════════════ */
+    :root {
+      /* palette */
+      --ink:        #0F0D14;
+      --surface:    #16121F;
+      --panel:      #1E1828;
+      --line:       rgba(255,255,255,0.07);
+      --line-acc:   rgba(229,86,119,0.25);
+
+      --coral:      #E55677;
+      --peach:      #F28B6A;
+      --lilac:      #A97CF0;
+      --teal:       #4EC9B0;
+      --gold:       #D4A843;
+
+      --text-1:     #F4F0FA;
+      --text-2:     #9B90B2;
+      --text-3:     #5E5575;
+
+      /* spacing scale */
+      --s1: 0.5rem;
+      --s2: 1rem;
+      --s3: 1.5rem;
+      --s4: 2rem;
+      --s5: 3rem;
+      --s6: 5rem;
+
+      /* radius */
+      --r-sm: 8px;
+      --r-md: 14px;
+      --r-lg: 20px;
+
+      /* type */
+      --serif: 'Fraunces', Georgia, serif;
+      --sans:  'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      background: var(--ink);
+      color: var(--text-1);
+      font-family: var(--sans);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    ::selection { background: var(--coral); color: #fff; }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--ink); }
+    ::-webkit-scrollbar-thumb { background: var(--coral); border-radius: 99px; }
+
+    /* ════════════════════════════════
+       NAV
+    ════════════════════════════════ */
+    #nav {
+      position: fixed; inset: 0 0 auto 0; z-index: 100;
+      height: 56px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 var(--s4);
+      background: rgba(15,13,20,0.8);
+      backdrop-filter: blur(20px) saturate(1.4);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-logo {
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text-1);
+      letter-spacing: -0.01em;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .nav-logo .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--coral);
+      flex-shrink: 0;
+      box-shadow: 0 0 8px var(--coral);
+    }
+
+    .nav-links {
+      display: flex; gap: var(--s3); list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.72rem; font-weight: 500;
+      color: var(--text-2); text-decoration: none;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--coral); }
+
+    /* Progress */
+    #progress-bar {
+      position: fixed; top: 56px; left: 0; right: 0; z-index: 99;
+      height: 2px; background: var(--line);
+    }
+    #progress-fill {
+      height: 100%; width: 0;
+      background: linear-gradient(90deg, var(--coral), var(--lilac));
+      transition: width 1s linear;
+    }
+
+    /* Timer */
+    #timer {
+      position: fixed; top: 66px; right: var(--s3); z-index: 99;
+      display: flex; align-items: center; gap: 6px;
+      background: rgba(15,13,20,0.85);
+      border: 1px solid var(--line-acc);
+      border-radius: 99px;
+      padding: 4px 12px;
+      font-size: 0.7rem; font-weight: 600;
+      color: var(--coral);
+      backdrop-filter: blur(8px);
+    }
+    #timer svg { width: 12px; height: 12px; fill: currentColor; }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+    }
+
+    /* ════════════════════════════════
+       HERO
+    ════════════════════════════════ */
+    #hero {
+      min-height: 100vh;
+      display: grid; place-items: center;
+      position: relative; overflow: hidden;
+      padding: 80px var(--s4) var(--s6);
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('hero_background_1779759779079.png');
+      background-size: cover; background-position: center;
+      opacity: 0.18;
+      filter: saturate(0.8);
+    }
+
+    .hero-bg::after {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 70% at 50% 80%, var(--ink) 40%, transparent 100%),
+        radial-gradient(ellipse 50% 40% at 50% 0%, var(--ink) 20%, transparent 100%);
+    }
+
+    .hero-inner {
+      position: relative; z-index: 2;
+      max-width: 760px;
+      text-align: center;
+    }
+
+    .hero-kicker {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(229,86,119,0.1);
+      border: 1px solid rgba(229,86,119,0.2);
+      border-radius: 99px;
+      padding: 5px 14px;
+      font-size: 0.72rem; font-weight: 600;
+      color: var(--coral); letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: var(--s3);
+      animation: fadeUp 0.7s ease both;
+    }
+
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(2.6rem, 7vw, 5.2rem);
+      font-weight: 600;
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      margin-bottom: var(--s2);
+      animation: fadeUp 0.7s ease 0.15s both;
+    }
+    .hero-title em {
+      font-style: italic;
+      font-weight: 300;
+      color: var(--coral);
+    }
+
+    .hero-sub {
+      font-family: var(--serif);
+      font-size: clamp(1rem, 2.5vw, 1.35rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--text-2);
+      margin-bottom: var(--s4);
+      animation: fadeUp 0.7s ease 0.28s both;
+    }
+
+    .hero-desc {
+      font-size: 0.95rem;
+      color: var(--text-2);
+      line-height: 1.8;
+      max-width: 560px;
+      margin: 0 auto var(--s4);
+      animation: fadeUp 0.7s ease 0.4s both;
+    }
+
+    .hero-badges {
+      display: flex; flex-wrap: wrap; gap: var(--s1) var(--s2);
+      justify-content: center;
+      animation: fadeUp 0.7s ease 0.52s both;
+    }
+    .badge {
+      font-size: 0.78rem; color: var(--text-2);
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--r-sm);
+      padding: 5px 14px;
+    }
+    .badge b { color: var(--text-1); font-weight: 600; }
+
+    .hero-scroll {
+      position: absolute; bottom: var(--s4); left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      color: var(--text-3); font-size: 0.68rem; letter-spacing: 0.12em;
+      text-transform: uppercase;
+      animation: pulse 2.5s ease-in-out infinite;
+    }
+    .hero-scroll-line {
+      width: 1px; height: 36px;
+      background: linear-gradient(to bottom, var(--coral), transparent);
+    }
+
+    /* hero authors */
+    .hero-authors {
+      margin: var(--s3) 0 var(--s3);
+      animation: fadeUp 0.7s ease 0.48s both;
+    }
+    .authors-label {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-3);
+      margin-bottom: 10px;
+    }
+    .authors-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 6px 12px;
+    }
+    .author-name {
+      font-family: var(--serif);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-1);
+      letter-spacing: -0.01em;
+    }
+    .author-sep {
+      color: var(--coral);
+      font-size: 0.75rem;
+      opacity: 0.6;
+    }
+
+    /* ════════════════════════════════
+       SECTION WRAPPER
+    ════════════════════════════════ */
+    .section {
+      padding: var(--s6) var(--s4);
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .section + .section {
+      border-top: 1px solid var(--line);
+    }
+
+    /* section label pill */
+    .label {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.68rem; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--text-3);
+      margin-bottom: var(--s2);
+    }
+    .label .num {
+      font-family: var(--serif);
+      font-size: 0.85rem; font-weight: 600;
+      color: var(--coral);
+    }
+
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(1.9rem, 4.5vw, 3rem);
+      font-weight: 600;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: var(--s3);
+    }
+    .section-title em {
+      font-style: italic;
+      font-weight: 300;
+      color: var(--coral);
+    }
+
+    .lead {
+      font-size: 1.05rem;
+      color: var(--text-2);
+      line-height: 1.82;
+      margin-bottom: var(--s3);
+      max-width: 700px;
+    }
+    .lead b { color: var(--text-1); font-weight: 600; }
+
+    .body {
+      font-size: 0.96rem;
+      color: var(--text-2);
+      line-height: 1.82;
+      margin-bottom: var(--s3);
+      max-width: 700px;
+    }
+    .body b { color: var(--text-1); font-weight: 600; }
+    .body em { color: var(--coral); font-style: italic; }
+
+    /* ════════════════════════════════
+       QUOTE
+    ════════════════════════════════ */
+    .quote {
+      border-left: 2px solid var(--coral);
+      padding: var(--s2) var(--s3);
+      margin: var(--s4) 0;
+      background: rgba(229,86,119,0.04);
+      border-radius: 0 var(--r-md) var(--r-md) 0;
+    }
+    .quote p {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.7;
+      color: var(--text-1);
+      margin-bottom: 10px;
+    }
+    .quote cite {
+      font-size: 0.72rem;
+      font-style: normal;
+      font-weight: 600;
+      color: var(--coral);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* ════════════════════════════════
+       STAT ROW
+    ════════════════════════════════ */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      overflow: hidden;
+      margin: var(--s4) 0;
+    }
+    .stat {
+      background: var(--panel);
+      padding: var(--s3) var(--s2);
+      text-align: center;
+    }
+    .stat-n {
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      color: var(--coral);
+      display: block;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+    .stat-l {
+      font-size: 0.76rem;
+      color: var(--text-3);
+      line-height: 1.4;
+    }
+
+    /* ════════════════════════════════
+       CARDS GRID
+    ════════════════════════════════ */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: var(--s2);
+      margin: var(--s4) 0;
+    }
+    .grid-2 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      padding: var(--s3);
+      transition: border-color 0.25s, transform 0.25s;
+    }
+    .card:hover {
+      border-color: var(--line-acc);
+      transform: translateY(-2px);
+    }
+    .card-icon {
+      font-size: 1.5rem; margin-bottom: var(--s2);
+      display: block;
+    }
+    .card-head {
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-1);
+      margin-bottom: var(--s1);
+      line-height: 1.3;
+    }
+    .card-body {
+      font-size: 0.87rem;
+      color: var(--text-2);
+      line-height: 1.72;
+    }
+    .card-body b { color: var(--text-1); }
+
+    /* colored top accent */
+    .card[data-accent="coral"]  { border-top: 2px solid var(--coral); }
+    .card[data-accent="lilac"]  { border-top: 2px solid var(--lilac); }
+    .card[data-accent="teal"]   { border-top: 2px solid var(--teal); }
+    .card[data-accent="gold"]   { border-top: 2px solid var(--gold); }
+    .card[data-accent="peach"]  { border-top: 2px solid var(--peach); }
+
+    /* ════════════════════════════════
+       TIMELINE
+    ════════════════════════════════ */
+    .timeline {
+      display: flex; flex-direction: column;
+      gap: 0;
+      margin: var(--s4) 0;
+      border-left: 1px solid var(--line);
+      padding-left: var(--s3);
+    }
+    .tl-item {
+      position: relative;
+      padding-bottom: var(--s4);
+    }
+    .tl-item:last-child { padding-bottom: 0; }
+    .tl-item::before {
+      content: '';
+      position: absolute;
+      left: calc(-1 * var(--s3) - 4px);
+      top: 5px;
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      background: var(--coral);
+      box-shadow: 0 0 0 3px var(--ink), 0 0 0 4px var(--coral);
+    }
+    .tl-era {
+      font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--coral); margin-bottom: 4px;
+    }
+    .tl-head {
+      font-family: var(--serif);
+      font-size: 1.05rem; font-weight: 600;
+      color: var(--text-1);
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+    .tl-body {
+      font-size: 0.88rem;
+      color: var(--text-2);
+      line-height: 1.7;
+      max-width: 640px;
+    }
+    .tl-body em { color: var(--coral); font-style: italic; }
+
+    /* ════════════════════════════════
+       PILLAR GRID (4 premisas)
+    ════════════════════════════════ */
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--s2);
+      margin: var(--s4) 0;
+    }
+    @media (max-width: 600px) { .pillars { grid-template-columns: 1fr; } }
+
+    .pillar {
+      border-radius: var(--r-md);
+      padding: var(--s3);
+      background: var(--panel);
+      border: 1px solid var(--line);
+      position: relative;
+      overflow: hidden;
+    }
+    .pillar::before {
+      content: attr(data-n);
+      position: absolute;
+      right: var(--s2); top: var(--s2);
+      font-family: var(--serif);
+      font-size: 3.5rem;
+      font-weight: 600;
+      font-style: italic;
+      line-height: 1;
+      opacity: 0.06;
+      color: #fff;
+      pointer-events: none;
+    }
+    .pillar-tag {
+      font-size: 0.65rem; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .pillar-title {
+      font-family: var(--serif);
+      font-size: 1.4rem; font-weight: 600;
+      margin-bottom: var(--s2);
+      line-height: 1.15;
+    }
+    .pillar-text {
+      font-size: 0.87rem;
+      color: var(--text-2);
+      line-height: 1.72;
+    }
+    .pillar-text b { color: var(--text-1); }
+
+    .pillar[data-col="coral"] { border-left: 3px solid var(--coral); }
+    .pillar[data-col="coral"] .pillar-tag,
+    .pillar[data-col="coral"] .pillar-title { color: var(--coral); }
+
+    .pillar[data-col="gold"] { border-left: 3px solid var(--gold); }
+    .pillar[data-col="gold"] .pillar-tag,
+    .pillar[data-col="gold"] .pillar-title { color: var(--gold); }
+
+    .pillar[data-col="lilac"] { border-left: 3px solid var(--lilac); }
+    .pillar[data-col="lilac"] .pillar-tag,
+    .pillar[data-col="lilac"] .pillar-title { color: var(--lilac); }
+
+    .pillar[data-col="teal"] { border-left: 3px solid var(--teal); }
+    .pillar[data-col="teal"] .pillar-tag,
+    .pillar[data-col="teal"] .pillar-title { color: var(--teal); }
+
+    /* ════════════════════════════════
+       CALLOUT
+    ════════════════════════════════ */
+    .callout {
+      display: flex; gap: var(--s2);
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      padding: var(--s3);
+      margin: var(--s4) 0;
+    }
+    .callout-icon {
+      font-size: 1.4rem; flex-shrink: 0;
+      padding-top: 2px;
+    }
+    .callout-text {
+      font-size: 0.92rem;
+      color: var(--text-2);
+      line-height: 1.75;
+    }
+    .callout-text b { color: var(--text-1); font-weight: 600; }
+
+    .callout[data-type="warning"] {
+      border-color: rgba(212,168,67,0.25);
+      background: rgba(212,168,67,0.04);
+    }
+    .callout[data-type="info"] {
+      border-color: rgba(78,201,176,0.2);
+      background: rgba(78,201,176,0.03);
+    }
+    .callout[data-type="alert"] {
+      border-color: var(--line-acc);
+      background: rgba(229,86,119,0.04);
+    }
+
+    /* ════════════════════════════════
+       CASE BOX
+    ════════════════════════════════ */
+    .case {
+      border-radius: var(--r-md);
+      padding: var(--s3);
+      background: var(--panel);
+      border: 1px solid var(--line);
+      margin-bottom: var(--s2);
+    }
+    .case-tag {
+      font-size: 0.65rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--lilac); margin-bottom: 6px;
+    }
+    .case-title {
+      font-family: var(--serif);
+      font-size: 1.05rem; font-weight: 600;
+      color: var(--text-1);
+      margin-bottom: var(--s1);
+      line-height: 1.3;
+    }
+    .case-body {
+      font-size: 0.87rem;
+      color: var(--text-2);
+      line-height: 1.72;
+    }
+    .case-body b { color: var(--text-1); }
+    .case-body em { color: var(--coral); font-style: italic; }
+
+    /* ════════════════════════════════
+       CONCLUSION LIST
+    ════════════════════════════════ */
+    .concl-list { list-style: none; margin: var(--s3) 0; }
+    .concl-list li {
+      display: flex; gap: var(--s2); align-items: flex-start;
+      padding: var(--s2) 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .concl-list li:last-child { border-bottom: none; }
+    .concl-n {
+      min-width: 28px; height: 28px;
+      border-radius: 50%;
+      background: rgba(229,86,119,0.12);
+      border: 1px solid rgba(229,86,119,0.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.72rem; font-weight: 700;
+      color: var(--coral); flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .concl-text {
+      font-size: 0.93rem;
+      color: var(--text-2);
+      line-height: 1.75;
+    }
+    .concl-text b { color: var(--text-1); }
+
+    /* ════════════════════════════════
+       REFS
+    ════════════════════════════════ */
+    .refs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: var(--s1);
+      margin-top: var(--s3);
+    }
+    .ref {
+      font-size: 0.76rem;
+      color: var(--text-3);
+      line-height: 1.6;
+      padding: 10px;
+      border-radius: var(--r-sm);
+      background: rgba(255,255,255,0.02);
+      border-left: 2px solid var(--line);
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .ref:hover { border-color: var(--line-acc); color: var(--text-2); }
+    .ref em { font-style: italic; }
+
+    /* ════════════════════════════════
+       SECTION DIVIDERS (alternating bg)
+    ════════════════════════════════ */
+    .section:nth-child(odd) { /* default ink */ }
+    .section.alt { background: var(--surface); }
+
+    /* Section wrapper for full-bleed alt background */
+    .section-wrap {
+      border-top: 1px solid var(--line);
+    }
+    .section-wrap.alt { background: var(--surface); }
+
+    /* ════════════════════════════════
+       FOOTER
+    ════════════════════════════════ */
+    #footer {
+      border-top: 1px solid var(--line);
+      padding: var(--s5) var(--s4);
+      text-align: center;
+    }
+    .footer-title {
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--text-1);
+      margin-bottom: 8px;
+    }
+    .footer-sub { font-size: 0.82rem; color: var(--text-3); }
+
+    /* ════════════════════════════════
+       ANIMATIONS
+    ════════════════════════════════ */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 0.5; }
+      50%       { opacity: 1; }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .d1 { transition-delay: 0.08s; }
+    .d2 { transition-delay: 0.16s; }
+    .d3 { transition-delay: 0.24s; }
+    .d4 { transition-delay: 0.32s; }
+
+    /* ════════════════════════════════
+       RESPONSIVE
+    ════════════════════════════════ */
+    @media (max-width: 640px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .section { padding: var(--s5) var(--s3); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav" aria-label="Navegación">
+  <div class="nav-logo">
+    <span class="dot"></span>
+    Violencia Estética y de Género
+  </div>
+  <ul class="nav-links">
+    <li><a href="#s-intro">Intro</a></li>
+    <li><a href="#s-genealogia">Genealogía</a></li>
+    <li><a href="#s-premisas">Premisas</a></li>
+    <li><a href="#s-piel">Piel</a></li>
+    <li><a href="#s-dieta">Dieta</a></li>
+    <li><a href="#s-digital">Digital</a></li>
+    <li><a href="#s-laboral">Laboral</a></li>
+    <li><a href="#s-trans">Trans</a></li>
+    <li><a href="#s-ley">Legislación</a></li>
+    <li><a href="#s-conclusiones">Conclusión</a></li>
+  </ul>
+</nav>
+
+<div id="progress-bar"><div id="progress-fill"></div></div>
+<div id="timer">
+  <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2zm.5 5v6.25l4.5 2.67-.75 1.23L11 14V7h1.5z"/></svg>
+  <span id="timer-val">13:00</span>
+</div>
+
+<!-- ══════════════════════════
+     HERO
+══════════════════════════ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <div class="hero-kicker">Análisis estructural e interseccional · 2026</div>
+    <h1 class="hero-title">Violencia <em>Estética</em><br>y de Género</h1>
+    <p class="hero-sub">Genealogía, Hegemonía, Patología y Disidencia en el Siglo XXI</p>
+    <p class="hero-desc">
+      Cómo el disciplinamiento estético opera como infraestructura de dominación patriarcal,
+      racista y capitalista — desde la era victoriana hasta los algoritmos de Instagram.
+    </p>
+    <div class="hero-authors">
+      <p class="authors-label">Presentado por</p>
+      <div class="authors-list">
+        <span class="author-name">Amelia Enora Marceline Chávez Barroso</span>
+        <span class="author-sep">·</span>
+        <span class="author-name">José Enrique Núñez García</span>
+        <span class="author-sep">·</span>
+        <span class="author-name">Emiliano Basurto Diéguez</span>
+        <span class="author-sep">·</span>
+        <span class="author-name">Eli Granados Chávez</span>
+      </div>
+    </div>
+    <div class="hero-badges">
+      <span class="badge">Marco teórico: <b>Esther Pineda G.</b></span>
+      <span class="badge">Duración: <b>~13 minutos</b></span>
+      <span class="badge"><b>10 secciones</b></span>
+      <span class="badge">Enfoque: <b>Interseccional</b></span>
+    </div>
+  </div>
+  <div class="hero-scroll" aria-hidden="true">
+    <span>Scroll</span>
+    <div class="hero-scroll-line"></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════
+     I · INTRODUCCIÓN
+══════════════════════════ -->
+<div class="section-wrap" id="s-intro">
+  <div class="section">
+    <div class="label reveal"><span class="num">I</span> Introducción</div>
+    <h2 class="section-title reveal d1">El Cuerpo como <em>Campo de Batalla</em></h2>
+
+    <p class="lead reveal d2">
+      Existe una forma de coerción que no necesita de un puño para funcionar: actúa en silencio,
+      se naturaliza con la repetición y se legitima a través de la industria, la medicina y la ley.
+      Se trata de la <b>violencia estética</b>.
+    </p>
+
+    <div class="quote reveal d3">
+      <p>«La violencia estética es el conjunto de presiones, exigencias, castigos y discriminaciones
+      que enfrentan las mujeres y las feminidades por no adherirse a los estándares hegemónicos de belleza.»</p>
+      <cite>— Esther Pineda G., 2001 · Socióloga venezolana</cite>
+    </div>
+
+    <p class="body reveal d4">
+      Lejos de tratarse de vanidad individual, la violencia estética es un <b>dispositivo estructural
+      del patriarcado capitalista</b>: genera un estado crónico de inconformidad que garantiza un mercado
+      cautivo para las industrias cosmetológica, farmacológica, dietética y quirúrgica, mientras drena
+      el tiempo, la energía y la salud mental de millones de personas.
+    </p>
+
+    <div class="stats reveal">
+      <div class="stat">
+        <span class="stat-n">$8,800M</span>
+        <span class="stat-l">Mercado global de blanqueamiento cutáneo · 2023</span>
+      </div>
+      <div class="stat">
+        <span class="stat-n">85–90%</span>
+        <span class="stat-l">De quienes padecen bulimia nerviosa son mujeres</span>
+      </div>
+      <div class="stat">
+        <span class="stat-n">14 K+</span>
+        <span class="stat-l">Empleados en estudios sobre la «prima de belleza»</span>
+      </div>
+      <div class="stat">
+        <span class="stat-n">80%</span>
+        <span class="stat-l">Casos de TCA vinculados a presión estética documentada</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════
+     II · GENEALOGÍA
+══════════════════════════ -->
+<div class="section-wrap alt" id="s-genealogia">
+  <div class="section">
+    <div class="label reveal"><span class="num">II</span> Genealogía</div>
+    <h2 class="section-title reveal d1">Disciplinamiento Corporal:<br><em>una historia larga</em></h2>
+
+    <p class="lead reveal d2">
+      Para entender la magnitud actual de la violencia estética hay que rastrear sus raíces en
+      la <b>filosofía occidental, el colonialismo imperial y la psiquiatría victoriana</b>.
+    </p>
+
+    <div class="timeline reveal d3">
+      <div class="tl-item">
+        <div class="tl-era">Antigüedad — Siglo XIX</div>
+        <div class="tl-head">La raíz filosófica: el cuerpo como negatividad</div>
+        <div class="tl-body">Desde los griegos, el cuerpo fue concebido como territorio de irracionalidad y tentación.
+        La mujer —pensada ontológicamente como «puro cuerpo»— justificaba su vigilancia y sometimiento.
+        Este dualismo fundó una jerarquía de género que persiste, con nuevos lenguajes, en la era digital. (Bordo, 2001)</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-era">1810 · Caso fundacional</div>
+        <div class="tl-head">Sarah Baartman: racismo científico y violencia espectacular</div>
+        <div class="tl-body">Mujer khoikhoi llevada desde Sudáfrica a Europa bajo engaños. Rebautizada como
+        «Venus hotentote», fue exhibida en jaulas en Londres y París. Su cerebro, esqueleto y genitales
+        continuaron expuestos en el Museo del Hombre de París hasta el siglo XX.
+        <em>Sus restos sentaron las bases para demonizar la figura negra femenina.</em> (Strings, 2019)</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-era">Era Victoriana</div>
+        <div class="tl-head">El corsé: dispositivo literal de opresión</div>
+        <div class="tl-body">El corsé comprimía órganos vitales, dificultaba la respiración y modificaba la estructura
+        ósea para producir una cintura que denotaba «fragilidad y pureza». Susan Bordo propone que la histeria
+        y la anorexia del siglo XIX son <em>protestas corporales</em> contra la tiranía del género. (Bordo, 2003)</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-era">Siglo XX</div>
+        <div class="tl-head">El Mito de la Belleza como sustituto del corsé</div>
+        <div class="tl-body">Naomi Wolf demostró en <em>The Beauty Myth</em> (1991) que, cuando las mujeres comenzaron
+        a liberarse de restricciones legales, el patriarcado desarrolló el «mito de la belleza» como herramienta
+        compensatoria: un ideal físico diseñado para ser inalcanzable, manteniéndolas en perpetua insuficiencia.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-era">Siglo XXI</div>
+        <div class="tl-head">Algoritmos como dispositivos biopolíticos</div>
+        <div class="tl-body">Las plataformas digitales elevan la violencia estética a niveles sin precedentes.
+        Los filtros de Instagram y TikTok automatizan las cuatro premisas de la violencia estética: aclaran la
+        piel, borran texturas, afilan la mandíbula, adelgazan el contorno. La vigilancia pasa de ser
+        externa a internalizada y perpetua.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════
+     III · LAS 4 PREMISAS
+══════════════════════════ -->
+<div class="section-wrap" id="s-premisas">
+  <div class="section">
+    <div class="label reveal"><span class="num">III</span> Las Cuatro Premisas</div>
+    <h2 class="section-title reveal d1">Violencia Estética<br><em>Contemporánea</em></h2>
+
+    <p class="lead reveal d2">
+      En <em>Bellas para morir</em>, Esther Pineda G. establece que la violencia estética se fundamenta
+      en <b>cuatro dimensiones de discriminación interrelacionadas</b>. Su intersección produce formas de
+      opresión que no se suman, sino que se multiplican.
+    </p>
+
+    <div class="pillars reveal d3">
+      <div class="pillar" data-col="coral" data-n="01">
+        <div class="pillar-tag">Pilar 1</div>
+        <div class="pillar-title">Sexismo</div>
+        <p class="pillar-text">La belleza no es un atributo opcional sino una <b>condición definitoria
+        e irrenunciable de la feminidad</b>. Mientras en los hombres la apariencia es secundaria, en las
+        mujeres se erige como su capital principal. La mujer que no persigue «corregir sus defectos» es
+        sancionada como negligente o carente de valor.</p>
+      </div>
+      <div class="pillar" data-col="gold" data-n="02">
+        <div class="pillar-tag">Pilar 2</div>
+        <div class="pillar-title">Racismo</div>
+        <p class="pillar-text">El canon de belleza es profundamente <b>colonial</b>. Exige y recompensa
+        la piel clara, los ojos claros y el cabello lacio. La violencia estética racializada se materializa
+        en el endorracismo: la internalización del rechazo hacia los propios rasgos étnicos propios.</p>
+      </div>
+      <div class="pillar" data-col="lilac" data-n="03">
+        <div class="pillar-tag">Pilar 3</div>
+        <div class="pillar-title">Gerontofobia</div>
+        <p class="pillar-text">La violencia estética exige <b>juventud eterna</b> y patologiza procesos
+        biológicos naturales: canas, arrugas, flacidez, menopausia. Susan Sontag demostró que envejecer
+        castiga a las mujeres con particular crueldad — para la mujer significa caducidad; para el hombre,
+        capital simbólico.</p>
+      </div>
+      <div class="pillar" data-col="teal" data-n="04">
+        <div class="pillar-tag">Pilar 4</div>
+        <div class="pillar-title">Gordofobia</div>
+        <p class="pillar-text">Concibe el cuerpo gordo no solo como indeseable, sino como
+        <b>moralmente reprobable</b>: un territorio que delata falta de voluntad y pereza.
+        Esta moralización impregna el sistema médico, escolar y laboral, produciendo
+        exclusión sistemática en múltiples ámbitos de la vida.</p>
+      </div>
+    </div>
+
+    <div class="callout reveal d4" data-type="warning">
+      <div class="callout-icon">⚡</div>
+      <div class="callout-text"><b>Clave interseccional:</b> Ninguna de estas cuatro dimensiones opera de manera
+      aislada. Una mujer negra, mayor y con sobrepeso enfrenta una acumulación de violencias que no se suman
+      aritméticamente — se multiplican en su impacto cotidiano.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════
+     IV · PIEL
+══════════════════════════ -->
+<div class="section-wrap alt" id="s-piel">
+  <div class="section">
+    <div class="label reveal"><span class="num">IV</span> La Piel</div>
+    <h2 class="section-title reveal d1">La Piel como<br><em>Territorio Ideológico</em></h2>
+
+    <p class="lead reveal d2">
+      El blanqueamiento cutáneo global es la expresión más concreta de la violencia estética racializada.
+      Según Grand View Research, el mercado mundial de aclaramiento de piel superó los
+      <b>$8,800 millones de dólares en 2023</b>, con crecimiento sostenido en Asia, África y América Latina.
+    </p>
+
+    <div class="grid grid-2 reveal d3">
+      <div class="case">
+        <div class="case-tag">K-beauty coreano</div>
+        <div class="case-title">El canon de «glass skin» y sus demandas imposibles</div>
+        <div class="case-body">El ideal de <em>glass skin</em> exige luminosidad extrema sin textura visible,
+        tono absolutamente uniforme y una blancura que va más allá de la piel naturalmente clara.
+        Las rutinas de hasta 10–12 pasos diarios, junto con BB lasers e IPL, generan una presión
+        transnacional sobre cuerpos que biológicamente nunca podrán alcanzarlo.</div>
+      </div>
+      <div class="case">
+        <div class="case-tag">Ingredientes peligrosos</div>
+        <div class="case-title">Mercurio, hidroquinona, esteroides tópicos</div>
+        <div class="case-body">La hidroquinona está prohibida en la UE por sus efectos cancerígenos.
+        Los productos con mercurio circulan ilegalmente en mercados de África Occidental y el Caribe.
+        Su uso sin supervisión médica produce <b>daños renales, neurológicos y cutáneos permanentes</b>.</div>
+      </div>
+      <div class="case">
+        <div class="case-tag">Colorismo: jerarquía dentro de la jerarquía</div>
+        <div class="case-title">Recursos distribuidos por tono de piel</div>
+        <div class="case-body">La socióloga Margaret Hunter demuestra que, en contextos latinoamericanos,
+        <b>las mujeres con tonos de piel más claros</b> dentro de la misma comunidad étnica ganan
+        salarios más altos, tienen mayor acceso a crédito y son percibidas como más «confiables». (Hunter, 2007)</div>
+      </div>
+      <div class="case">
+        <div class="case-tag">Fenómeno global</div>
+        <div class="case-title">La blefaroplastia: cirugía para ojos «occidentales»</div>
+        <div class="case-body">En Corea del Sur, la blefaroplastia es la cirugía más común entre mujeres jóvenes.
+        Revela la dimensión más devastadora: el sistema coloniza el deseo interno,
+        <em>recodificando los propios rasgos como defectos a corregir</em>.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════
+     V · DIETA / TCA
+══════════════════════════ -->
+<div class="section-wrap" id="s-dieta">
+  <div class="section">
+    <div class="label reveal"><span class="num">V</span> Cultura de la Dieta</div>
+    <h2 class="section-title reveal d1">Trastornos Alimentarios y<br><em>Patología Sistémica</em></h2>
+
+    <p class="lead reveal d2">
+      La alimentación — proceso biológico fundamental — ha sido cooptada por la violencia estética
+      para convertirse en un espacio de disciplinamiento y vergüenza permanente.
+    </p>
+
+    <div class="quote reveal d3">
+      <p>«El sistema sociocultural está diseñado estructuralmente para garantizar que las mujeres
+      nunca estén a gusto consigo mismas, asegurando así la hiper-rentabilidad de las industrias
+      cosmética, farmacéutica y dietética.»</p>
+      <cite>— Magda Piñeyro · Instituto Canario de Igualdad, 2024</cite>
+    </div>
+
+    <div class="grid reveal d4">
+      <div class="card" data-accent="coral">
+        <span class="card-icon">🧠</span>
+        <div class="card-head">Anorexia nerviosa</div>
+        <div class="card-body">Susan Bordo propone que la inanición voluntaria es la radicalización de un mandato
+        de desaparición que la mujer interioriza. La anorexia es una <b>protesta corporal</b>,
+        no una elección de estilo de vida. (Bordo, 2003; Rocío, 2007)</div>
+      </div>
+      <div class="card" data-accent="lilac">
+        <span class="card-icon">🔄</span>
+        <div class="card-head">Bulimia nerviosa: el ciclo invisible</div>
+        <div class="card-body">A diferencia de la anorexia, la persona con bulimia puede mantener un peso «normal».
+        El ciclo de atracón, purga y vergüenza es análogo neurobiológicamente a los circuitos de adicción.
+        <b>85–90% son mujeres.</b> (Doria & Numer, 2022)</div>
+      </div>
+      <div class="card" data-accent="gold">
+        <span class="card-icon">💊</span>
+        <div class="card-head">Abuso de diuréticos y laxantes</div>
+        <div class="card-body">El abuso crónico produce desequilibrios electrolíticos, hipopotasemia y
+        <b>arritmias cardíacas potencialmente fatales</b>. El uso de laxantes provoca colitis química,
+        dependencia funcional y perforación intestinal.</div>
+      </div>
+      <div class="card" data-accent="teal">
+        <span class="card-icon">♂️</span>
+        <div class="card-head">Impacto en masculinidades</div>
+        <div class="card-body">El capitalismo hegemónico ramifica sus dispositivos hacia el cuerpo masculino.
+        En hombres homosexuales se documentan altas prevalencias de TCA y preocupación obsesiva por el peso,
+        donde los cuerpos fuera de la norma no acceden a las comunidades de deseo.</div>
+      </div>
+    </div>
+
+    <div class="callout reveal" data-type="alert">
+      <div class="callout-icon">⚠️</div>
+      <div class="callout-text">Los TCA —con la bulimia como expresión frecuentemente invisibilizada—
+      precipitan colapsos metabólicos y muertes por arritmias cardíacas.
+      <b>No son elecciones: son consecuencias sistémicas de la violencia estética.</b></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════
+     VI · DIGITAL / HABITUS
+══════════════════════════ -->
+<div class="section-wrap alt" id="s-digital">
+  <div class="section">
+    <div class="label reveal"><span class="num">VI</span> Hegemonía Digital</div>
+    <h2 class="section-title reveal d1">Habitus y Violencia<br><em>Estética Digital</em></h2>
+
+    <p class="lead reveal d2">
+      Pierre Bourdieu nos permite entender que la dominación es más eficaz cuando logra instaurar
+      <b>esquemas de percepción que se asumen como naturales</b>. El patriarcado convierte la violencia
+      estética en <em>habitus</em>: las mujeres vigilan sus propios cuerpos con la mirada del opresor internalizada.
+    </p>
+
+    <div class="grid grid-2 reveal d3">
+      <div>
+        <div class="card" style="height:100%">
+          <span class="card-icon">📲</span>
+          <div class="card-head">El panóptico digital permanente</div>
+          <div class="card-body">Si el siglo XX consolidó la dictadura del peso a través de revistas y televisión,
+          las plataformas digitales elevan la violencia estética a niveles sin precedentes. El escrutinio de la
+          apariencia ya no se limita a interacciones presenciales — hoy es global, permanente y algorítmico.
+          <br><br>
+          Aplicaciones como <b>Facetune</b> y los filtros de Instagram/TikTok automatizan las cuatro premisas
+          de la violencia estética: aclaran la piel, borran texturas, afilan la mandíbula, adelgazan el contorno.
+          La modificación digital del cuerpo se normaliza como entretenimiento.</div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:var(--s2)">
+        <div class="case">
+          <div class="case-tag">Caso documentado · Argentina · 2023</div>
+          <div class="case-title">Silvina Luna y la falacia del «amor propio»</div>
+          <div class="case-body">La actriz falleció tras años de complicaciones derivadas de una cirugía con
+          biopolímeros en 2010. El ecosistema mediático respondió con discursos sobre «amor propio».
+          Sin embargo, como sostiene Pineda G., <em>exigir amor propio como barrera de contención
+          culpabiliza a la víctima por su propia opresión.</em></div>
+        </div>
+        <div class="callout" data-type="info">
+          <div class="callout-icon">🧬</div>
+          <div class="callout-text">El <b>INECO</b> advierte sobre el aumento de depresión, ansiedad patológica,
+          aislamiento social y dismorfia corporal en adolescentes expuestos a filtros digitales de forma
+          sostenida. (INECO, 2026)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════
+     VII · LABORAL
+══════════════════════════ -->
+<div class="section-wrap" id="s-laboral">
+  <div class="section">
+    <div class="label reveal"><span class="num">VII</span> Explotación Laboral</div>
+    <h2 class="section-title reveal d1">El <em>Grooming Tax</em>:<br>un impuesto invisible</h2>
+
+    <p class="lead reveal d2">
+      La violencia estética despliega su potencial opresivo como <b>maquinaria de desigualdad económica</b>.
+      El <em>Beauty Premium</em> privilegia a los individuos percibidos como atractivos con salarios más altos
+      y mejores oportunidades — pero para las mujeres, ese premio debe ser <em>manufacturado activamente</em>.
+    </p>
+
+    <div class="stats reveal d3">
+      <div class="stat">
+        <span class="stat-n">Wong &<br>Penner</span>
+        <span class="stat-l">2016 · 14,000 empleados estudiados</span>
+      </div>
+      <div class="stat">
+        <span class="stat-n">Solo<br>ellas</span>
+        <span class="stat-l">El acicalamiento explica la totalidad del Beauty Premium únicamente en mujeres</span>
+      </div>
+      <div class="stat">
+        <span class="stat-n">≠ 0</span>
+        <span class="stat-l">Para los hombres, el esfuerzo estético no correlaciona con su prima salarial</span>
+      </div>
+    </div>
+
+    <div class="case reveal d4">
+      <div class="case-tag">Caso jurídico · EE.UU. · 2006</div>
+      <div class="case-title">Jespersen v. Harrah's: cuando la justicia ampara el mandato estético</div>
+      <div class="case-body">Darlene Jespersen era bartender con más de 20 años de antigüedad. Harrah's
+      implementó una política que obligaba a las mujeres a usar maquillaje y prohibía a los hombres hacerlo.
+      Jespersen argumentó que el maquillaje forzado menoscababa su autoridad frente a clientes problemáticos
+      — fue despedida al negarse.
+      <br><br>
+      <b>La Corte de Apelaciones del Noveno Circuito falló a favor de Harrah's</b>, argumentando que la política
+      también imponía reglas a los hombres. Las opiniones disidentes fueron fulminantes:
+      el tribunal, <em>en lugar de desmantelar los estereotipos de género, los legitimó.</em></div>
+    </div>
+
+    <div class="callout reveal" data-type="alert">
+      <div class="callout-icon">💡</div>
+      <div class="callout-text">Las cadenas físicas del corsé victoriano se convirtieron en
+      <b>obligaciones económicas silenciosas</b>. Si una mujer opta por no maquillarse, el sistema
+      la penaliza: su rostro natural es interpretado como negligencia o falta de profesionalismo.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════
+     VIII · TRANS
+══════════════════════════ -->
+<div class="section-wrap alt" id="s-trans">
+  <div class="section">
+    <div class="label reveal"><span class="num">VIII</span> Cuerpos Trans</div>
+    <h2 class="section-title reveal d1">Transfobia y la Violencia<br><em>contra Cuerpos Disidentes</em></h2>
+
+    <p class="lead reveal d2">
+      La violencia estética alcanza su expresión más brutal cuando intersecta con identidades de género
+      disidentes. Para las personas transgénero, adherirse a la belleza normativa opera como
+      <b>barrera fronteriza indispensable para la supervivencia física</b>.
+    </p>
+
+    <div class="grid reveal d3">
+      <div class="card" data-accent="coral">
+        <span class="card-icon">🪞</span>
+        <div class="card-head">El passing como condición de supervivencia</div>
+        <div class="card-body">La sociedad no exige a las personas cis modificaciones quirúrgicas para validar
+        su identidad. Para las personas trans, sin embargo, el passing puede determinar el acceso a empleo,
+        vivienda o la <b>integridad física misma</b>.</div>
+      </div>
+      <div class="card" data-accent="peach">
+        <span class="card-icon">⚙️</span>
+        <div class="card-head">Cisnormatividad y biopoder cissexista</div>
+        <div class="card-body">La cisnormatividad dicta que la única experiencia genuina del género es aquella
+        que coincide con el sexo asignado al nacer. Bajo este marco, la transición se patologiza:
+        el cuerpo trans no es concebido como una posibilidad humana legítima.</div>
+      </div>
+      <div class="card" data-accent="lilac">
+        <span class="card-icon">🧪</span>
+        <div class="card-head">TCA en la transición de género</div>
+        <div class="card-body">Las personas transfemeninas que reciben terapia hormonal presentan tasas
+        alarmantemente elevadas de TCA. Los hombres trans exhiben reducción del riesgo (HR 0.83) una vez
+        que acceden a terapias afirmantes, pero previo a la transición presentan altas tasas de
+        conductas restrictivas. (PMC, 2024)</div>
+      </div>
+      <div class="card" data-accent="gold">
+        <span class="card-icon">⚠️</span>
+        <div class="card-head">Gatekeeping y modificaciones clandestinas</div>
+        <div class="card-body">El gatekeeping institucional empuja a los estratos más vulnerables hacia el
+        mercado clandestino: inyecciones de silicona industrial, aceites minerales y biopolímeros.
+        La búsqueda de un contorno corporal que el sistema médico niega <b>cobra vidas</b>.</div>
+      </div>
+    </div>
+
+    <div class="callout reveal" data-type="warning">
+      <div class="callout-icon">📊</div>
+      <div class="callout-text"><b>Trans Murder Monitoring (TMM, 2024):</b> Los crímenes de odio y asesinatos
+      trans continúan en cifras alarmantes, con América Latina como la región más peligrosa.
+      La exigencia del passing contribuye directamente a este contexto de vulnerabilidad extrema.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════
+     IX · LEGISLACIÓN
+══════════════════════════ -->
+<div class="section-wrap" id="s-ley">
+  <div class="section">
+    <div class="label reveal"><span class="num">IX</span> Perspectivas Legislativas</div>
+    <h2 class="section-title reveal d1">La Lucha por la<br><em>Tipificación Jurídica</em></h2>
+
+    <p class="lead reveal d2">
+      Ante la abrumadora evidencia sociológica y clínica, los <b>aparatos legislativos latinoamericanos</b>
+      han iniciado un arduo proceso de respuesta jurídica.
+    </p>
+
+    <div class="quote reveal d3">
+      <p>«Cualquier acto, dicho, publicación, omisión, representación o práctica mediante la cual
+      se violente física o psicológicamente a la víctima con base en criterios sexistas, racistas,
+      gerontofóbicos y gordofóbicos.»</p>
+      <cite>— Definición propuesta · Senado de la República, México · 2023</cite>
+    </div>
+
+    <div class="grid grid-2 reveal d4">
+      <div class="card" data-accent="coral">
+        <span class="card-icon">🏛️</span>
+        <div class="card-head">México: reforma a la LGAMVLV</div>
+        <div class="card-body">Diversas representantes parlamentarias han presentado iniciativas para modificar
+        el <b>Artículo 6 de la Ley General de Acceso de las Mujeres a una Vida Libre de Violencia</b>, para
+        tipificar formalmente la violencia estética como modalidad constitutiva de la agresión patriarcal.</div>
+      </div>
+      <div class="card" data-accent="lilac">
+        <span class="card-icon">📋</span>
+        <div class="card-head">Implicaciones de la tipificación</div>
+        <div class="card-body">Tipificar este fenómeno obliga a las autoridades, ministerios de salud, sistemas
+        educativos y secretarías del trabajo a desplegar <b>campañas de sensibilización, protocolos de prevención</b>
+        y herramientas para que las mujeres sean educadas libres de patrones estereotipados.</div>
+      </div>
+    </div>
+
+    <div class="case reveal">
+      <div class="case-tag">Tragedias que impulsan el debate</div>
+      <div class="case-title">Jóvenes que mueren tras lipoesculturas extremas</div>
+      <div class="case-body">Las iniciativas citan casos de jóvenes que mueren de fallas orgánicas múltiples tras
+      lipoesculturas extremas. Estos <b>no son accidentes médicos aislados</b> — son consecuencias sistémicas de
+      un ideal estético patriarcal que el Estado, por inacción legislativa, continúa encubriendo.
+      El debate legislativo es, inevitablemente, un debate sobre <em>qué cuerpos merecen protección integral del Estado</em>.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════
+     X · CONCLUSIONES
+══════════════════════════ -->
+<div class="section-wrap alt" id="s-conclusiones">
+  <div class="section">
+    <div class="label reveal"><span class="num">X</span> Conclusiones</div>
+    <h2 class="section-title reveal d1">Hacia una<br><em>Justicia Corporal</em></h2>
+
+    <p class="lead reveal d2">
+      La evidencia reunida demuestra de manera incontrovertible que la violencia estética es una
+      <b>infraestructura robusta de dominación</b>: una maquinaria punitiva diseñada para sostener el
+      control biopolítico y la subordinación jerárquica de las mujeres y disidencias de género.
+    </p>
+
+    <div class="quote reveal d3">
+      <p>«Para desmantelar esta violencia no basta el amor propio individual.
+      Es necesario un replanteamiento estructural.»</p>
+      <cite>— Conclusión del ensayo · Violencia Estética y de Género, 2026</cite>
+    </div>
+
+    <ul class="concl-list reveal d4">
+      <li>
+        <div class="concl-n">1</div>
+        <div class="concl-text"><b>Despatologizar la diversidad morfológica</b> en las ciencias de la salud:
+        los cuerpos gordos, envejecidos, racializados y trans son variantes humanas legítimas, no condiciones a tratar.</div>
+      </li>
+      <li>
+        <div class="concl-n">2</div>
+        <div class="concl-text"><b>Reformar el derecho laboral</b> para criminalizar la imposición de estéticas
+        hegemónicas como requisito de empleo o ascenso profesional.</div>
+      </li>
+      <li>
+        <div class="concl-n">3</div>
+        <div class="concl-text"><b>Aprobar legislaciones regionales</b> que tipifiquen la gordofobia, el sexismo estético,
+        el racismo fenotípico y el colorismo como formas de violencia con consecuencias jurídicas.</div>
+      </li>
+      <li>
+        <div class="concl-n">4</div>
+        <div class="concl-text"><b>Regular la publicidad de productos de blanqueamiento cutáneo</b> que operan
+        mediante la humillación de los rasgos étnicos propios.</div>
+      </li>
+      <li>
+        <div class="concl-n">5</div>
+        <div class="concl-text"><b>Democratizar el acceso a modelos médicos afirmativos</b> para las poblaciones
+        trans, eliminando el gatekeeping institucional que empuja a procedimientos clandestinos mortales.</div>
+      </li>
+    </ul>
+
+    <div class="callout reveal" style="margin-top:var(--s4);border-color:var(--line-acc);background:rgba(229,86,119,0.05);">
+      <div class="callout-icon">✦</div>
+      <div class="callout-text" style="font-family:var(--serif);font-style:italic;font-size:1rem;color:var(--text-1);">
+        «Solo el reconocimiento de la violencia estética como infracción estructural a los derechos fundamentales
+        puede abrir el camino hacia la emancipación real de los cuerpos en toda su diversidad.»
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════
+     REFERENCIAS
+══════════════════════════ -->
+<div class="section-wrap" id="s-refs">
+  <div class="section">
+    <div class="label reveal"><span class="num">Refs</span> Bibliografía</div>
+    <h2 class="section-title reveal d1" style="font-size:clamp(1.4rem,3vw,2rem)">Fuentes <em>citadas</em></h2>
+    <div class="refs reveal d2">
+      <div class="ref">Agencia Presentes (2023). <em>Silicona industrial y muerte: la violencia del mercado clandestino de modificaciones corporales trans.</em></div>
+      <div class="ref">Bordo, S. (2003). <em>Unbearable Weight: Feminism, Western Culture, and the Body</em> (10th ed.). UC Press.</div>
+      <div class="ref">Congreso Guanajuato (2024). <em>Iniciativa de reforma a la LGAMVLV.</em> Diario Oficial.</div>
+      <div class="ref">Doria, M. & Numer, M. (2022). Dancing in a culture of disordered eating. <em>PLOS One.</em></div>
+      <div class="ref">Elgueta, R. (2025). <em>El cuerpo femenino y la violencia estética: un análisis interseccional.</em> U. de Chile.</div>
+      <div class="ref">Grand View Research (2023). <em>Skin Lightening Products Market Size & Trends Analysis.</em></div>
+      <div class="ref">Hunter, M. (2007). The Persistent Problem of Colorism. <em>Sociology Compass</em>, 1(1), 237–254.</div>
+      <div class="ref">INECO (2026). <em>Imagen corporal y autoestima adolescente en la era digital.</em></div>
+      <div class="ref">Instituto Canario de Igualdad (2024). <em>Jornadas sobre gordofobia y violencia estética.</em></div>
+      <div class="ref">Pineda, E. (2026). <em>Bellas para morir: estereotipos de género y violencia estética.</em> Planeta.</div>
+      <div class="ref">PMC (2024). Eating Disorder Risk in Transgender Individuals Receiving Gender-Affirming HT. <em>PubMed Central.</em></div>
+      <div class="ref">Senado de la República (2023). <em>Iniciativa de reforma a la LGAMVLV.</em> Gaceta del Senado.</div>
+      <div class="ref">Strings, S. (2019). <em>Fearing the Black Body: The Racial Origins of Fat Phobia.</em> NYU Press.</div>
+      <div class="ref">TMM (2024). <em>Datos anuales sobre crímenes de odio y asesinatos trans a nivel mundial.</em> TGEU.</div>
+      <div class="ref">Wolf, N. (1991). <em>The Beauty Myth.</em> William Morrow.</div>
+      <div class="ref">Wong, J.S. & Penner, A.M. (2016). Gender and the Returns to Attractiveness. <em>Research in Social Stratification & Mobility.</em></div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <div class="footer-title">Violencia Estética y de Género</div>
+  <p class="footer-sub">Genealogía · Hegemonía · Patología · Disidencia · Siglo XXI</p>
+  <p class="footer-sub" style="margin-top:6px;font-size:0.7rem;opacity:0.4">Análisis estructural e interseccional · 2026</p>
+</footer>
+
+<script>
+  /* ── TIMER (780 s = 13 min) ── */
+  const TOTAL = 780;
+  let elapsed = 0, timerOn = false, iv = null;
+
+  function fmt(s) {
+    const m = String(Math.floor(s / 60)).padStart(2, '0');
+    const sec = String(s % 60).padStart(2, '0');
+    return `${m}:${sec}`;
+  }
+  function tick() {
+    elapsed++;
+    const rem = TOTAL - elapsed;
+    if (rem <= 0) { clearInterval(iv); document.getElementById('timer-val').textContent = '00:00'; return; }
+    document.getElementById('timer-val').textContent = fmt(rem);
+    document.getElementById('progress-fill').style.width = (elapsed / TOTAL * 100) + '%';
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!timerOn && window.scrollY > 40) { timerOn = true; iv = setInterval(tick, 1000); }
+  }, { passive: true });
+
+  /* ── REVEAL on scroll ── */
+  const els = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+  els.forEach(el => obs.observe(el));
+
+  /* ── ACTIVE NAV ── */
+  const sections = document.querySelectorAll('[id^="s-"]');
+  const links = document.querySelectorAll('.nav-links a');
+  const navObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(a => a.classList.remove('active'));
+        const a = document.querySelector(`.nav-links a[href="#${e.target.id}"]`);
+        if (a) a.classList.add('active');
+      }
+    });
+  }, { threshold: 0.45 });
+  sections.forEach(s => navObs.observe(s));
+</script>
+</body>
+</html>
